@@ -1,0 +1,47 @@
+.build/
+.DS_Store
+*.xcuserstate
+
+# Local configurations, logs and session data
+.env
+.env.*
+*.log
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.db-*
+*.jsonl
+.codex/
+auth.json
+credentials.json
+*.local.plist
+# Signing and distribution files
+*.pem
+*.key
+*.p8
+*.p12
+*.pfx
+*.cer
+*.mobileprovision
+*.provisionprofile
+*.keychain*
+*.app/
+*.dSYM/
+*.zip
+*.tar.gz
+*.dmg
+*.pkg
+*.bak
+__pycache__/
+*.pyc
+
+# Machine-specific content
+.local/
+*.local.*
+*.swp
+*.orig
+*.patch
+*.tmp
+*.xcuserdatad/
+*~

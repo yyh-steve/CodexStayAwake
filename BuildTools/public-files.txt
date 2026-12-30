@@ -1,0 +1,57 @@
+# Reviewed source paths. PNG entries must match the reviewed preview bytes.
+.gitignore
+.github/ISSUE_TEMPLATE/bug_report.md
+.github/ISSUE_TEMPLATE/feature_request.md
+.github/pull_request_template.md
+CONTRIBUTING.md
+LICENSE
+README.md
+README.en.md
+SECURITY.md
+build.sh
+preview.sh
+test.sh
+BuildTools/AppIcon.swift
+BuildTools/DiskBackground.swift
+BuildTools/disk_image.py
+BuildTools/finder_layout.py
+BuildTools/Info.plist
+BuildTools/Showcase.swift
+BuildTools/public-files.txt
+BuildTools/public_source.py
+Docs/Guide.md
+Docs/download-en.png  d5d890d32b3a94e680505b80887b51dea6342d523770bca3cc01397b7fcde135
+Docs/download-zh.png  98760f134cd90fc6a9b5c0b118559852fedd5d5112a7c97c82b23b16c31d5c2d
+Docs/showcase-en.png  70af1f9b7c8cb4cc0f2d965683a16612b842452b527d9e77bd6cad8cd6061dcc
+Docs/showcase-zh.png  f6f7da1a3eccfd42969bf8048e863f2e79480e48aea70cfb6bfb1d8b4b24ce5c
+Docs/任务跟随.png  09bd15d3598107b59ef4bfe3e179b57dd2b72a93b83f24ec993c189bc1e18b87
+Docs/出行模式.png  270baf0679de64792f17dae60e00f591c5aeed04eb7c3e88f3288d86622ce27d
+Docs/守护设置.png  d1b11044dec3d761bd32e5cee82b4857a35ce5e0c83b3d7e2c41c7e80f72a7ba
+Docs/守护面板.png  4d1d1f9f7a8bb6051f9e27253bd435f5429ea4a6e06fd80e5a2d4ad612074ff2
+Docs/持续运行.png  c038a7c78d7fbbe1923b9d1dc91f8e87b6bbee8fe2c73bcca387e45d0083c0be
+Docs/指定任务.png  2ded6ae2582975e17affc4cf9c8bf8902eeb2b745748dbf9f65171e005a433bc
+Docs/指定任务混合跟随.png  428a7d12d75750dbd7212bbca9396a324f080de53d1166755453b24f89e920f4
+Docs/日常模式.png  ad66cb122b0d1014ebf9c1c10afbd407ffec765b5479cf817aaa2b9559d37208
+Docs/模式对比.png  c28f3d8c019795eccd9cd804e29cf42a237eff11ede0cce87305ee6d98438209
+Docs/等待新任务.png  3cb2fe8c3c013dcc5b8e9823ca6bc0090682d8429646a034616045d46db5f9bd
+Docs/运行记录.png  1ca8ffb20458ef844508941c660f075fdcca53ca0b109365fbf78708fdfec8b8
+Sources/ActivitySampler.swift
+Sources/Application.swift
+Sources/Controller.swift
+Sources/IndexSignal.swift
+Sources/ModeGuide.swift
+Sources/Network.swift
+Sources/NetworkPath.swift
+Sources/Panel.swift
+Sources/Policy.swift
+Sources/Report.swift
+Sources/System.swift
+Sources/TaskPolicy.swift
+Sources/TurnReader.swift
+Tests/ControllerSmoke.swift
+Tests/FollowTests.swift
+Tests/LeaseCheck.swift
+Tests/NetworkTests.swift
+Tests/PolicyTests.swift
+Tests/Preview.swift
+Tests/PublicSourceTests.py
