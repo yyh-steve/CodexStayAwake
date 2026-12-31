@@ -1,8 +1,8 @@
-<h1 align="center"><img src="Docs/showcase-zh.png" alt="LongTaskGuard 长任务守护，屏幕熄了，Codex 继续跑。菜单栏面板正在守护两个示例任务。"></h1>
+<h1 align="center"><img src="Docs/showcase-zh.png" alt="CodexStayAwake · Codex 防休眠。屏幕熄了，Codex 继续跑。菜单栏面板正在守护两个示例任务。"></h1>
 
 <p align="center">
-  <a href="https://github.com/yyh-steve/LongTaskGuard/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg"><img src="Docs/download-zh.png" width="268" alt="下载长任务守护 macOS 通用 DMG"></a><br>
-  <sub>v2.2.1 · 3.6 MB · Apple 芯片和 Intel · <a href="https://github.com/yyh-steve/LongTaskGuard/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub>
+  <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg"><img src="Docs/download-zh.png" width="268" alt="下载 CodexStayAwake macOS 通用 DMG"></a><br>
+  <sub>v2.2.1 · 3.6 MB · Apple 芯片和 Intel · <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-**长任务守护（LongTaskGuard）** 是一款 macOS 菜单栏工具。用本机 Codex 跑测试时，你可以锁屏离开。确认任务结束后，它会自动解除防休眠，即使聊天窗口一直开着。
+**CodexStayAwake（Codex 防休眠）** 是一款 macOS 菜单栏工具。让本机 Codex 跑测试时，你可以锁屏离开。屏幕照常熄灭，Mac 保持唤醒。确认任务结束后，它会自动解除防休眠，即使聊天窗口还开着。
 
 ## 下载与安装
 
-1. [下载通用 DMG](https://github.com/yyh-steve/LongTaskGuard/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg)，适用于 **macOS 14 及以上版本**。界面为简体中文，无需编译。
-2. 双击 DMG，把「长任务守护」拖到「应用程序」。复制完成后推出磁盘映像。
+1. [下载通用 DMG](https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg)，适用于 **macOS 14 及以上版本**。界面为简体中文，无需编译。
+2. 双击 DMG，把「长任务守护」拖到「应用程序」。复制完成后推出磁盘映像。安装包文件名沿用原项目名 `LongTaskGuard`。
 3. 从「应用程序」打开「长任务守护」，点击菜单栏的波形图标。
 
 > **首次打开**　应用采用临时签名，尚未通过 Apple 公证。macOS 可能拦截首次启动。请先核对来源，查看[首次打开说明](SECURITY.md#安装包与首次打开)。
@@ -82,7 +82,7 @@ bash ./build.sh --install &&
 <details>
 <summary><strong>已经有 caffeinate，还需要它吗？</strong></summary>
 
-单条终端命令可以直接用 macOS 自带的 `caffeinate`。LongTaskGuard 也用它来防休眠，还会判断每轮 Codex 任务何时结束。即使同一个窗口连着跑了三轮，结束时也无需手动关闭守护。
+单条终端命令可以直接用 macOS 自带的 `caffeinate`。CodexStayAwake 也用它来防休眠，还会判断每轮 Codex 任务何时结束。即使同一个窗口连着跑了三轮，结束时也无需手动关闭守护。
 
 </details>
 
@@ -108,11 +108,11 @@ bash ./build.sh --install &&
 
 ## Star 历史
 
-<a href="https://www.star-history.com/?repos=yyh-steve%2FLongTaskGuard&amp;type=date&amp;legend=top-left">
+<a href="https://www.star-history.com/?repos=yyh-steve%2FCodexStayAwake&amp;type=date&amp;legend=top-left">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yyh-steve/LongTaskGuard&amp;type=date&amp;theme=dark&amp;legend=top-left" />
-    <img src="https://api.star-history.com/chart?repos=yyh-steve/LongTaskGuard&amp;type=date&amp;legend=top-left" width="100%" alt="LongTaskGuard 的 GitHub Star 数随时间变化，点击查看交互图表" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yyh-steve/CodexStayAwake&amp;type=date&amp;theme=dark&amp;legend=top-left" />
+    <img src="https://api.star-history.com/chart?repos=yyh-steve/CodexStayAwake&amp;type=date&amp;legend=top-left" width="100%" alt="CodexStayAwake 的 GitHub Star 数随时间变化，点击查看交互图表" />
   </picture>
 </a>
 
-[MIT 许可证](LICENSE) · LongTaskGuard 是独立开发的工具，与 OpenAI 无隶属关系。
+[MIT 许可证](LICENSE) · CodexStayAwake 是独立开发的工具，与 OpenAI 无隶属关系。

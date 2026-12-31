@@ -1,4 +1,4 @@
-# 参与 LongTaskGuard 开发
+# 参与 CodexStayAwake 开发
 
 [中文首页](README.md) · [English](#contributing) · [安全与隐私](SECURITY.md)
 

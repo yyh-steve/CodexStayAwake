@@ -36,7 +36,7 @@ GitHub 首页的曲线由 Star History 根据公开仓库的 Star 数据生成�
 
 ## Security and privacy
 
-LongTaskGuard runs as the current macOS user. It requires no API key or administrator password. It installs no privileged helper or login item. It makes no external web requests and uses the system's network path status only while guarding, if enabled.
+CodexStayAwake runs as the current macOS user. It requires no API key or administrator password. It installs no privileged helper or login item. It makes no external web requests and uses the system's network path status only while guarding, if enabled.
 
 The README embeds a chart from Star History. GitHub may cache the image. Other Markdown viewers may request it directly from Star History. The URL contains only the public repository name and display options. The app, build and tests do not contact the chart service.
 

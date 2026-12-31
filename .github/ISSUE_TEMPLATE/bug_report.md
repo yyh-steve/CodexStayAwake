@@ -24,7 +24,7 @@ For sensitive issues, follow SECURITY.md and report privately.
 
 ### 运行环境 / Environment
 
-- LongTaskGuard 版本 / version
+- CodexStayAwake 版本 / version
 - macOS 版本与处理器 / macOS version and processor
 - 模式与完成后动作 / mode and completion action
 - 供电、开盖或合盖 / power source and lid position

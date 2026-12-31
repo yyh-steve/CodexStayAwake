@@ -96,8 +96,8 @@ func render(english: Bool, icon: NSImage, panel: NSImage) throws {
     let mint = color(0x7BFFDD)
     let soft = color(0xCDE8E4)
     icon.draw(in: frame(59,50,78,78))
-    let wordWidth = text("LongTaskGuard",147,70,32,.semibold,white,kern:-0.9)
-    if !english { text("长任务守护", 169+wordWidth, 76, 21, .medium, soft) }
+    let wordWidth = text("CodexStayAwake",147,70,32,.semibold,white,kern:-0.9,limit:368)
+    if !english { text("Codex 防休眠", 169+wordWidth, 76, 21, .medium, soft,limit:260) }
     if english {
         text("Screen off.",65,169,76,.bold,white,kern:-1.6)
         text("Codex at work.",65,249,76,.bold,mint,kern:-1.6)

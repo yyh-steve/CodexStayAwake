@@ -106,7 +106,9 @@ class ReleaseTests(unittest.TestCase):
         files = release.snapshot(self.root)
         version = release.plistlib.loads(files["BuildTools/Info.plist"])["CFBundleShortVersionString"]
         dmg, sidecar = image.targets(self.root, version)
-        repo = "yyh-steve/LongTaskGuard"
+        # The project name changed. Existing v2.2.1 assets retain their original filenames.
+        project = "CodexStayAwake"
+        repo = f"yyh-steve/{project}"
         base = f"https://github.com/{repo}/releases/download/v{version}/"
         installer, checksum = base + dmg.name, base + sidecar.name
         history = f"https://www.star-history.com/?repos={repo.replace('/', '%2F')}&type=date&legend=top-left"
@@ -129,7 +131,9 @@ class ReleaseTests(unittest.TestCase):
                 self.assertEqual(unescape(link), history, name)
                 self.assertIn(f'<source media="(prefers-color-scheme: dark)" srcset="{dark}"', unescape(markup))
                 self.assertIn(f'<img src="{light}"', unescape(markup))
-                self.assertRegex(markup, r'alt="[^"]*LongTaskGuard[^"]*"')
+                self.assertRegex(markup, rf'alt="[^"]*{project}[^"]*"')
+                self.assertIn(f"**{project}", text)
+                self.assertIn("`LongTaskGuard`", text)
             for ref in refs:
                 if readme and ref in external:
                     continue

@@ -1,8 +1,8 @@
-<h1 align="center"><img src="Docs/showcase-en.png" alt="LongTaskGuard keeps your Mac awake for Codex tasks while the display sleeps. The menu bar panel shows two sample tasks."></h1>
+<h1 align="center"><img src="Docs/showcase-en.png" alt="CodexStayAwake keeps your Mac awake for Codex tasks while the display sleeps. The menu bar panel shows two sample tasks."></h1>
 
 <p align="center">
-  <a href="https://github.com/yyh-steve/LongTaskGuard/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg"><img src="Docs/download-en.png" width="268" alt="Download LongTaskGuard for macOS, universal DMG"></a><br>
-  <sub>v2.2.1 · 3.6 MB · Apple silicon &amp; Intel · <a href="https://github.com/yyh-steve/LongTaskGuard/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub>
+  <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg"><img src="Docs/download-en.png" width="268" alt="Download CodexStayAwake for macOS, universal DMG"></a><br>
+  <sub>v2.2.1 · 3.6 MB · Apple silicon &amp; Intel · <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub>
 </p>
 
 <p align="center">
@@ -13,12 +13,12 @@
   <a href="LICENSE">MIT</a>
 </p>
 
-**LongTaskGuard** is a macOS menu bar app for local Codex tasks. Start a test run and lock your screen. Once the work is done, the app lets your Mac sleep again, even if the chat stays open.
+**CodexStayAwake** is a macOS menu bar app for local Codex tasks. Start a test run and lock your screen. Once the work is done, the app lets your Mac sleep again, even if the chat stays open.
 
 ## Install
 
-1. [Download the universal DMG](https://github.com/yyh-steve/LongTaskGuard/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg) for **macOS 14 or later**. The interface is in Simplified Chinese. No build tools are needed.
-2. Open the DMG and drag **长任务守护** to **Applications**. Eject the image when the copy finishes.
+1. [Download the universal DMG](https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg) for **macOS 14 or later**. The interface is in Simplified Chinese. No build tools are needed.
+2. Open the DMG and drag **长任务守护** to **Applications**. Eject the image when the copy finishes. The DMG filename still uses the original project name, `LongTaskGuard`.
 3. Open **长任务守护** from Applications and click the waveform icon in the menu bar.
 
 > The app is ad hoc signed and has not been notarized by Apple. macOS may block the downloaded app. Check the source and read the [checksum and first launch instructions](SECURITY.md#security-and-privacy).
@@ -52,7 +52,7 @@ Let your tasks finish and quit the app. Move the old copy aside before installin
 
 1. **正在守护 · Active**　Check the task count. You can lock the screen and let the display turn off.
 2. **倒计时 · Countdown**　The default delay is **five minutes** after confirmed completion. Start another run and the countdown is canceled.
-3. **等待任务 · Waiting**　Your Mac can sleep according to its settings. LongTaskGuard picks up new work while your Mac is awake.
+3. **等待任务 · Waiting**　Your Mac can sleep according to its settings. CodexStayAwake picks up new work while your Mac is awake.
 
 For long runs, plug in your Mac, leave the lid open and keep the vents clear. **Closing the lid may still put your Mac to sleep.** While guarding on battery, the app requests system sleep below 30% charge.
 
@@ -87,7 +87,7 @@ A checkmark shows a pending selection. Click **应用更改** to apply changes t
 <details>
 <summary><strong>How does it work with caffeinate?</strong></summary>
 
-For a single terminal command, the built-in `caffeinate` utility may be all you need. LongTaskGuard uses it and tracks individual Codex turns. The app can release its sleep assertion between turns while a chat stays open.
+For a single terminal command, the built-in `caffeinate` utility may be all you need. CodexStayAwake uses it and tracks individual Codex turns. The app can release its sleep assertion between turns while a chat stays open.
 
 </details>
 
@@ -113,11 +113,11 @@ If the app helped you through a long run, a **Star** helps other Mac users find 
 
 ## Star History
 
-<a href="https://www.star-history.com/?repos=yyh-steve%2FLongTaskGuard&amp;type=date&amp;legend=top-left">
+<a href="https://www.star-history.com/?repos=yyh-steve%2FCodexStayAwake&amp;type=date&amp;legend=top-left">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yyh-steve/LongTaskGuard&amp;type=date&amp;theme=dark&amp;legend=top-left" />
-    <img src="https://api.star-history.com/chart?repos=yyh-steve/LongTaskGuard&amp;type=date&amp;legend=top-left" width="100%" alt="GitHub stars over time for LongTaskGuard. Open the interactive chart." />
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=yyh-steve/CodexStayAwake&amp;type=date&amp;theme=dark&amp;legend=top-left" />
+    <img src="https://api.star-history.com/chart?repos=yyh-steve/CodexStayAwake&amp;type=date&amp;legend=top-left" width="100%" alt="GitHub stars over time for CodexStayAwake. Open the interactive chart." />
   </picture>
 </a>
 
-[MIT License](LICENSE) · LongTaskGuard is an independent project with no affiliation with OpenAI.
+[MIT License](LICENSE) · CodexStayAwake is an independent project with no affiliation with OpenAI.
