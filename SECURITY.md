@@ -16,6 +16,8 @@ DMG 适用于 macOS 14 及更高版本，包含 Apple 芯片和 Intel 两种架�
 
 Shields.io 根据 GitHub 公开的下载次数生成当前版本的 DMG 徽章。重复下载也会计入，源码包和校验文件不计入。Star History 根据公开的 Star 数据生成曲线。GitHub 可能缓存这些图片，其他 Markdown 阅读器可能直接请求图片。图片地址只包含公开仓库名、附件名和显示选项。应用、构建和测试均不访问这两项服务。
 
+下载趋势图随仓库保存。维护者手动运行 `./preview.sh --downloads` 时，预览工具只读取公开的 GitHub Release 数据，保存 UTC 采样时间和累计下载次数。它不读取仓库流量或用户身份。
+
 ## 本地信息
 
 - 默认启动智能跟随。打开任意面板时也会采样本地任务状态，包括日常模式和出行模式。关闭防休眠开关会结束跟随，完全退出应用才会停止所有采样。
@@ -39,6 +41,8 @@ Shields.io 根据 GitHub 公开的下载次数生成当前版本的 DMG 徽章�
 CodexStayAwake runs as the current macOS user. It requires no API key or administrator password. It installs no privileged helper or login item. It makes no external web requests and uses the system's network path status only while guarding, if enabled.
 
 Shields.io displays GitHub’s public download count for the current DMG, including repeat downloads and excluding source archives and checksums. Star History charts public stars. GitHub may cache these images. Other Markdown viewers may request them directly. The URLs contain only the public repository name, asset name and display options. The app, build and tests do not contact either service.
+
+The download chart is stored in the repository. When a maintainer runs `./preview.sh --downloads`, the preview tool reads public GitHub releases and records only UTC timestamps and aggregate download counts. It does not access repository traffic or user identities.
 
 - **Installation.** The universal DMG is unsigned. The app inside is ad hoc signed without Developer ID or Apple notarization. macOS may block it. Verify the repository, release and file. Download the matching `.dmg.sha256` file alongside the DMG and run `shasum -a 256 -c` followed by the checksum filename in that directory. A checksum confirms file integrity. It cannot prove the publisher's identity.
 - **First launch.** If macOS cannot verify the developer and you have independently confirmed that you trust the app, check System Settings → Privacy & Security for **Open Anyway**. Managed Macs may restrict this option. Stop if the file is damaged, the checksum fails or macOS warns of malware. Keep system security protections enabled.

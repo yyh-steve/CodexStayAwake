@@ -1,5 +1,6 @@
 """Exercise the release workflow with dummy data in a temporary directory only."""
 import contextlib
+from datetime import datetime
 import importlib.util
 import io
 from html import unescape
@@ -20,6 +21,49 @@ spec.loader.exec_module(release)
 image_spec = importlib.util.spec_from_file_location("disk_image", project/"BuildTools/disk_image.py")
 image = importlib.util.module_from_spec(image_spec)
 image_spec.loader.exec_module(image)
+
+history_spec = importlib.util.spec_from_file_location("download_history", project/"BuildTools/download_history.py")
+downloads = importlib.util.module_from_spec(history_spec)
+history_spec.loader.exec_module(downloads)
+
+
+class DownloadHistoryTests(unittest.TestCase):
+    def test_dmg_only_across_public_releases(self):
+        def asset(number, name, count, state="uploaded"):
+            return dict(id=number, name=name, download_count=count, state=state)
+
+        def published(*assets):
+            return dict(draft=False, published_at="2026-12-01T01:00:00Z", assets=assets)
+
+        old = published(asset(1, "Guard-1.dmg", 2), asset(2, "Guard-1.dmg.sha256", 6))
+        new = published(asset(3, "Guard-2.DMG", 3), asset(4, "Source.zip", 10),
+                        asset(5, "incomplete.dmg", 10, "starter"))
+        draft = dict(published(asset(6, "Draft.dmg", 17)), draft=True)
+        self.assertEqual(downloads.count_downloads([old, new, draft, old]), 5)
+        with self.assertRaises(ValueError):
+            downloads.count_downloads([draft])
+
+    def test_one_observation_per_utc_date_and_no_backfill(self):
+        log = "2026-12-30T17:36Z 0\n2026-12-31T01:27Z 2\n"
+        replaced = downloads.refresh(log, "2026-12-31T03:34Z", 2)
+        self.assertEqual(replaced, log.replace("01:27", "03:34"))
+        later = downloads.refresh(replaced, "2027-01-02T13:00Z", 3)
+        self.assertEqual(later, replaced + "2027-01-02T13:00Z 3\n")
+        with self.assertRaises(ValueError):
+            downloads.refresh(later, "2027-01-02T10:00Z", 3)
+        with self.assertRaises(ValueError):
+            downloads.refresh(later, "2027-01-03T00:00Z", 1)
+
+    def test_committed_samples(self):
+        rows = (project / "BuildTools/dmg-downloads.txt").read_text(encoding="ascii").splitlines()
+        self.assertGreaterEqual(len(rows), 2)
+        prior, total = datetime.min.date(), 0
+        for row in rows:
+            stamp, number = row.split()
+            day = datetime.strptime(stamp, "%Y-%m-%dT%H:%MZ").date()
+            self.assertGreater(day, prior)
+            self.assertGreaterEqual(int(number), total)
+            prior, total = day, int(number)
 
 
 class ReleaseTests(unittest.TestCase):
@@ -119,7 +163,8 @@ class ReleaseTests(unittest.TestCase):
         def download_badge(name):
             label = "DMG 累计下载" if name == "README.md" else "DMG downloads"
             return (f"https://img.shields.io/github/downloads/{repo}/{dmg.name}"
-                    f"?displayAssetName=false&label={quote(label)}&labelColor=153E3A&color=00846B&style=flat")
+                    f"?displayAssetName=false&label={quote(label)}&labelColor=153E3A&color=00846B&style=flat"
+                    "&logo=github&logoColor=white")
 
         external = {installer, checksum, history, light, dark, release_page,
                     download_badge("README.md"), download_badge("README.en.md")}
@@ -166,10 +211,20 @@ class ReleaseTests(unittest.TestCase):
             self.assertIn(f'<a href="{checksum}">SHA-256</a>', page)
             badge = download_badge(name)
             header = unescape(page.split("</p>", 1)[0])
-            self.assertIn(f'<a href="{release_page}"><img src="{badge}" alt="', header)
+            heading = "DMG 下载趋势" if lang == "zh" else "DMG download history"
+            anchor = "#" + heading.lower().replace(" ", "-")
+            self.assertIn(f'<a href="{anchor}"><img src="{badge}" width="248" align="middle"', header)
+            self.assertNotIn("<br>", header[header.index(button):header.index(badge)])
+            self.assertIn(f'<a href="{release_page}">v{version}</a> ·', header)
+            graph = f"Docs/dmg-history-{lang}.png"
+            self.assertLess(page.index("api.star-history.com"), page.index(f"## {heading}"))
+            self.assertLess(page.index(f"## {heading}"), page.index(graph))
+            self.assertIn(f'<a href="BuildTools/dmg-downloads.txt"><img src="{graph}"', page)
+            self.assertEqual(files[graph][:8], b"\x89PNG\r\n\x1a\n")
+            self.assertEqual(struct.unpack(">II", files[graph][16:24]), (1440,540))
+            self.assertLess(len(files[graph]), 500_000)
             self.assertLess(header.index(button), header.index(badge))
             self.assertIn(f"]({installer})", page)
-            self.assertIn(f"v{version} ·", page)
             self.assertLess(page.index(button), page.index("## "))
             self.assertEqual(struct.unpack(">II", files[button][16:24]), (536, 112))
             self.assertLess(len(files[button]), 100_000)

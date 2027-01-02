@@ -1,9 +1,9 @@
 <h1 align="center"><img src="Docs/showcase-zh.png" alt="CodexStayAwake · Codex 防休眠。屏幕熄了，Codex 继续跑。菜单栏面板正在守护两个示例任务。"></h1>
 
 <p align="center">
-  <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg"><img src="Docs/download-zh.png" width="268" alt="下载 CodexStayAwake macOS 通用 DMG"></a><br>
-  <sub>v2.2.1 · 3.6 MB · Apple 芯片和 Intel · <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub><br>
-  <a href="https://github.com/yyh-steve/CodexStayAwake/releases/tag/v2.2.1"><img src="https://img.shields.io/github/downloads/yyh-steve/CodexStayAwake/LongTaskGuard-2.2.1-universal.dmg?displayAssetName=false&amp;label=DMG%20%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&amp;labelColor=153E3A&amp;color=00846B&amp;style=flat" alt="当前版本的 DMG 累计下载次数，点击查看发布详情"></a>
+  <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg"><img src="Docs/download-zh.png" width="268" align="middle" alt="下载 CodexStayAwake macOS 通用 DMG"></a> &nbsp;
+  <a href="#dmg-下载趋势"><img src="https://img.shields.io/github/downloads/yyh-steve/CodexStayAwake/LongTaskGuard-2.2.1-universal.dmg?displayAssetName=false&amp;label=DMG%20%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&amp;labelColor=153E3A&amp;color=00846B&amp;style=flat&amp;logo=github&amp;logoColor=white" width="248" align="middle" alt="当前版本 DMG 累计下载次数，点击查看下载趋势"></a><br>
+  <sub><a href="https://github.com/yyh-steve/CodexStayAwake/releases/tag/v2.2.1">v2.2.1</a> · 3.6 MB · Apple 芯片和 Intel · <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub>
 </p>
 
 <p align="center">
@@ -115,5 +115,11 @@ bash ./build.sh --install &&
     <img src="https://api.star-history.com/chart?repos=yyh-steve/CodexStayAwake&amp;type=date&amp;legend=top-left" width="100%" alt="CodexStayAwake 的 GitHub Star 数随时间变化，点击查看交互图表" />
   </picture>
 </a>
+
+## DMG 下载趋势
+
+<a href="BuildTools/dmg-downloads.txt"><img src="Docs/dmg-history-zh.png" width="100%" alt="各版本 DMG 安装包累计下载趋势，点击查看 UTC 采样记录"></a>
+
+仅统计各公开版本的 DMG 安装包，含重复下载。每个点代表一次[实际采样](BuildTools/dmg-downloads.txt)，不含源码包、校验文件和 Git 克隆。
 
 [MIT 许可证](LICENSE) · CodexStayAwake 是独立开发的工具，与 OpenAI 无隶属关系。

@@ -13,6 +13,9 @@ preview.sh
 test.sh
 BuildTools/AppIcon.swift
 BuildTools/DiskBackground.swift
+BuildTools/DownloadHistory.swift
+BuildTools/dmg-downloads.txt
+BuildTools/download_history.py
 BuildTools/disk_image.py
 BuildTools/finder_layout.py
 BuildTools/Info.plist
@@ -20,6 +23,8 @@ BuildTools/Showcase.swift
 BuildTools/public-files.txt
 BuildTools/public_source.py
 Docs/Guide.md
+Docs/dmg-history-en.png  bc6d8479ee1bb33f94f036c5a22788ef8792b3137e4931be93cae13af510e4c0
+Docs/dmg-history-zh.png  aeeedce81e931ab445bdc1ab1c7f7c688f114c5685bd94ca6a340ee1f1a23e1e
 Docs/download-en.png  d5d890d32b3a94e680505b80887b51dea6342d523770bca3cc01397b7fcde135
 Docs/download-zh.png  98760f134cd90fc6a9b5c0b118559852fedd5d5112a7c97c82b23b16c31d5c2d
 Docs/showcase-en.png  58e32ba1e358be809360ce3b654a2c2f77185f47c08531c8a318159ab388eed5

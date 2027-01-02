@@ -30,11 +30,17 @@
 
 ### 更新下载入口
 
-新版本发布前，请同步更新 `BuildTools/Info.plist` 和两份 README 中显示的版本号、安装包大小及下载地址。链接使用 GitHub Release 标签 `v<版本号>`，并指向构建生成的原始附件名。下载徽章使用同一份 DMG 的完整文件名，点击徽章可查看对应版本的发布页。请同步更新这两处，避免把源码包和校验文件计入下载量。将通用 DMG 和对应的 `.dmg.sha256` 作为 Release 附件上传，保留文件名。仓库中只存文档、源码和审阅过的图片。
+新版本发布前，请同步更新 `BuildTools/Info.plist` 和两份 README 中显示的版本号、安装包大小及下载地址。链接使用 GitHub Release 标签 `v<版本号>`，并指向构建生成的原始附件名。下载徽章使用同一份 DMG 的完整文件名，点击徽章可跳到下载趋势。版本号链接到对应的发布页。将通用 DMG 和对应的 `.dmg.sha256` 作为 Release 附件上传，保留文件名。仓库中只存文档、源码和审阅过的图片。
 
 `./test.sh` 会在离线环境核对按钮、文字链接、校验文件、版本和架构。发布后还需分别点击两种语言的下载按钮，核对实际收到的文件和校验值。
 
-Star History 使用公开仓库名，发新版时不需要改动。若迁移或重命名仓库，请同步更新两份 README 中的下载链接、图表链接、浅色和深色图片地址，以及 `Tests/PublicSourceTests.py` 中的仓库名。不要在图表地址中加入令牌。
+### 刷新下载趋势
+
+在 macOS 上运行 `./preview.sh --downloads`。该命令只读 GitHub 公开的 Release 数据，合计所有已发布的 `.dmg` 附件。每个 UTC 日期只保留最后一次采样，不推算缺失日期。若总数回退，先检查附件是否被删除或替换。
+
+检查 `.build/dmg-downloads.txt` 和 `.build/dmg-history-{zh,en}.png`，将核对后的采样记录复制到 `BuildTools/`，图片复制到 `Docs/`。在 `BuildTools/public-files.txt` 中更新两张图的 SHA-256，运行 `./test.sh` 后一并提交。仅重绘已有数据可运行 `xcrun swift BuildTools/DownloadHistory.swift`。
+
+Star History 使用公开仓库名，发新版时不需要改动。若迁移或重命名仓库，请同步更新两份 README 中的下载链接、图表链接、浅色和深色图片地址、采样脚本中的仓库名，以及 `Tests/PublicSourceTests.py` 中的仓库名。不要在图表地址中加入令牌。
 
 ## Contributing
 
@@ -42,8 +48,10 @@ Reports of missed tasks, premature release or unexpected sleep are especially us
 
 Contributions are licensed under the same [MIT License](LICENSE) as the project. Keep changes focused and use synthetic fixtures. Run `./test.sh`, `./build.sh` and `./build.sh --verify-source`. For power or task changes, add coverage and run `./test.sh --lease` on a Mac. It briefly holds its own sleep assertions with system sleep disabled in the test code. For UI work, use `./preview.sh` and check both appearances.
 
-For a universal installer, run `./build.sh --dmg`, then `./build.sh --verify-dmg`. The DMG and its SHA-256 sidecar are in `.build/public/`. The build uses macOS tools, signs the app ad hoc and does not submit anything to Apple. A regular build leaves the DMG unchanged. Rebuild the image before each release. In both READMEs, update the release tag, version, file size and download links. Point the badge at the same release and use the exact DMG filename to exclude source archives and checksums. Upload the DMG and its checksum under their original names. Test the public links after publishing.
+For a universal installer, run `./build.sh --dmg`, then `./build.sh --verify-dmg`. The DMG and its SHA-256 sidecar are in `.build/public/`. The build uses macOS tools, signs the app ad hoc and does not submit anything to Apple. A regular build leaves the DMG unchanged. Rebuild the image before each release. In both READMEs, update the release tag, version, file size and download links. Keep the badge linked to the history section and use the exact DMG filename. The version links to its release page. Upload the DMG and its checksum under their original names. Test the public links after publishing.
 
-The Star History chart follows the repository across releases. If the repository moves, update the download URLs, chart link and both image URLs in each README, along with the repository name in `Tests/PublicSourceTests.py`. Keep tokens out of the URLs.
+To refresh the download chart, run `./preview.sh --downloads` on macOS. It totals public DMG assets across releases, retaining one observation per UTC date without filling gaps. Review `.build/dmg-downloads.txt` and both `.build/dmg-history-*.png` files. Copy the reviewed data to `BuildTools/`, the charts to `Docs/`, and update the image hashes in the manifest. Run `./test.sh` and commit them together.
+
+The Star History chart follows the repository across releases. If the repository moves, update the download URLs, chart link and both image URLs in each README, along with the repository name in the sampling script and `Tests/PublicSourceTests.py`. Keep tokens out of the URLs.
 
 The build includes the license in `Contents/Resources/LICENSE`. Register new files in [the public manifest](BuildTools/public-files.txt). Review image contents and metadata before updating their SHA-256 digests. The showcase renderer uses the reviewed overview in `Docs/守护面板.png`. Review the actual diff, author identity and commit message before submitting.

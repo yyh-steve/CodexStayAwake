@@ -1,9 +1,9 @@
 <h1 align="center"><img src="Docs/showcase-en.png" alt="CodexStayAwake keeps your Mac awake for Codex tasks while the display sleeps. The menu bar panel shows two sample tasks."></h1>
 
 <p align="center">
-  <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg"><img src="Docs/download-en.png" width="268" alt="Download CodexStayAwake for macOS, universal DMG"></a><br>
-  <sub>v2.2.1 · 3.6 MB · Apple silicon &amp; Intel · <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub><br>
-  <a href="https://github.com/yyh-steve/CodexStayAwake/releases/tag/v2.2.1"><img src="https://img.shields.io/github/downloads/yyh-steve/CodexStayAwake/LongTaskGuard-2.2.1-universal.dmg?displayAssetName=false&amp;label=DMG%20downloads&amp;labelColor=153E3A&amp;color=00846B&amp;style=flat" alt="Total DMG downloads for this version. View release details."></a>
+  <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg"><img src="Docs/download-en.png" width="268" align="middle" alt="Download CodexStayAwake for macOS, universal DMG"></a> &nbsp;
+  <a href="#dmg-download-history"><img src="https://img.shields.io/github/downloads/yyh-steve/CodexStayAwake/LongTaskGuard-2.2.1-universal.dmg?displayAssetName=false&amp;label=DMG%20downloads&amp;labelColor=153E3A&amp;color=00846B&amp;style=flat&amp;logo=github&amp;logoColor=white" width="248" align="middle" alt="Current DMG download count. View download history."></a><br>
+  <sub><a href="https://github.com/yyh-steve/CodexStayAwake/releases/tag/v2.2.1">v2.2.1</a> · 3.6 MB · Apple silicon &amp; Intel · <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub>
 </p>
 
 <p align="center">
@@ -120,5 +120,11 @@ If the app helped you through a long run, a **Star** helps other Mac users find 
     <img src="https://api.star-history.com/chart?repos=yyh-steve/CodexStayAwake&amp;type=date&amp;legend=top-left" width="100%" alt="GitHub stars over time for CodexStayAwake. Open the interactive chart." />
   </picture>
 </a>
+
+## DMG download history
+
+<a href="BuildTools/dmg-downloads.txt"><img src="Docs/dmg-history-en.png" width="100%" alt="Cumulative DMG downloads across releases. Open the UTC samples."></a>
+
+Each point is a [recorded total](BuildTools/dmg-downloads.txt) across public DMG releases, including repeat downloads. Source archives, checksums and Git clones are excluded.
 
 [MIT License](LICENSE) · CodexStayAwake is an independent project with no affiliation with OpenAI.
