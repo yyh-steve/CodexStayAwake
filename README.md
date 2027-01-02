@@ -2,7 +2,8 @@
 
 <p align="center">
   <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg"><img src="Docs/download-zh.png" width="268" alt="下载 CodexStayAwake macOS 通用 DMG"></a><br>
-  <sub>v2.2.1 · 3.6 MB · Apple 芯片和 Intel · <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub>
+  <sub>v2.2.1 · 3.6 MB · Apple 芯片和 Intel · <a href="https://github.com/yyh-steve/CodexStayAwake/releases/download/v2.2.1/LongTaskGuard-2.2.1-universal.dmg.sha256">SHA-256</a></sub><br>
+  <a href="https://github.com/yyh-steve/CodexStayAwake/releases/tag/v2.2.1"><img src="https://img.shields.io/github/downloads/yyh-steve/CodexStayAwake/LongTaskGuard-2.2.1-universal.dmg?displayAssetName=false&amp;label=DMG%20%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&amp;labelColor=153E3A&amp;color=00846B&amp;style=flat" alt="当前版本的 DMG 累计下载次数，点击查看发布详情"></a>
 </p>
 
 <p align="center">

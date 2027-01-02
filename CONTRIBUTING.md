@@ -30,7 +30,7 @@
 
 ### 更新下载入口
 
-新版本发布前，请同步更新 `BuildTools/Info.plist` 和两份 README 中显示的版本号、安装包大小及下载地址。链接使用 GitHub Release 标签 `v<版本号>`，并指向构建生成的原始附件名。将通用 DMG 和对应的 `.dmg.sha256` 作为 Release 附件上传，保留文件名。仓库中只存文档、源码和审阅过的图片。
+新版本发布前，请同步更新 `BuildTools/Info.plist` 和两份 README 中显示的版本号、安装包大小及下载地址。链接使用 GitHub Release 标签 `v<版本号>`，并指向构建生成的原始附件名。下载徽章使用同一份 DMG 的完整文件名，点击徽章可查看对应版本的发布页。请同步更新这两处，避免把源码包和校验文件计入下载量。将通用 DMG 和对应的 `.dmg.sha256` 作为 Release 附件上传，保留文件名。仓库中只存文档、源码和审阅过的图片。
 
 `./test.sh` 会在离线环境核对按钮、文字链接、校验文件、版本和架构。发布后还需分别点击两种语言的下载按钮，核对实际收到的文件和校验值。
 
@@ -42,7 +42,7 @@ Reports of missed tasks, premature release or unexpected sleep are especially us
 
 Contributions are licensed under the same [MIT License](LICENSE) as the project. Keep changes focused and use synthetic fixtures. Run `./test.sh`, `./build.sh` and `./build.sh --verify-source`. For power or task changes, add coverage and run `./test.sh --lease` on a Mac. It briefly holds its own sleep assertions with system sleep disabled in the test code. For UI work, use `./preview.sh` and check both appearances.
 
-For a universal installer, run `./build.sh --dmg`, then `./build.sh --verify-dmg`. The DMG and its SHA-256 sidecar are in `.build/public/`. The build uses macOS tools, signs the app ad hoc and does not submit anything to Apple. A regular build leaves the DMG unchanged. Rebuild the image before each release. Update the release tag, version, file size and download links in both READMEs. Upload the DMG and its checksum under their original names. Test the public links after publishing.
+For a universal installer, run `./build.sh --dmg`, then `./build.sh --verify-dmg`. The DMG and its SHA-256 sidecar are in `.build/public/`. The build uses macOS tools, signs the app ad hoc and does not submit anything to Apple. A regular build leaves the DMG unchanged. Rebuild the image before each release. In both READMEs, update the release tag, version, file size and download links. Point the badge at the same release and use the exact DMG filename to exclude source archives and checksums. Upload the DMG and its checksum under their original names. Test the public links after publishing.
 
 The Star History chart follows the repository across releases. If the repository moves, update the download URLs, chart link and both image URLs in each README, along with the repository name in `Tests/PublicSourceTests.py`. Keep tokens out of the URLs.
 

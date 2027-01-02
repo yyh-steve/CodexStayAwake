@@ -12,9 +12,9 @@ DMG 适用于 macOS 14 及更高版本，包含 Apple 芯片和 Intel 两种架�
 - 完成复制后从「应用程序」打开。若系统仅提示无法验证开发者，且你已核对并信任来源，可在「系统设置 → 隐私与安全性」中查看 macOS 针对此应用提供的「仍要打开」选项，按系统提示确认。受管理的 Mac 可能没有这一选项。
 - 来源不明、校验失败，或系统提示文件损坏、包含恶意软件时，请停止安装。不要关闭系统安全保护。有疑虑时可先审阅源码，再自行编译。
 
-## README 中的 Star 曲线
+## README 中的下载次数和 Star 曲线
 
-GitHub 首页的曲线由 Star History 根据公开仓库的 Star 数据生成。GitHub 可能缓存图片，其他 Markdown 阅读器可能直接向该服务请求图表。图表地址只包含公开仓库名和显示选项。应用、构建和测试均不访问该服务。
+Shields.io 根据 GitHub 公开的下载次数生成当前版本的 DMG 徽章。重复下载也会计入，源码包和校验文件不计入。Star History 根据公开的 Star 数据生成曲线。GitHub 可能缓存这些图片，其他 Markdown 阅读器可能直接请求图片。图片地址只包含公开仓库名、附件名和显示选项。应用、构建和测试均不访问这两项服务。
 
 ## 本地信息
 
@@ -38,7 +38,7 @@ GitHub 首页的曲线由 Star History 根据公开仓库的 Star 数据生成�
 
 CodexStayAwake runs as the current macOS user. It requires no API key or administrator password. It installs no privileged helper or login item. It makes no external web requests and uses the system's network path status only while guarding, if enabled.
 
-The README embeds a chart from Star History. GitHub may cache the image. Other Markdown viewers may request it directly from Star History. The URL contains only the public repository name and display options. The app, build and tests do not contact the chart service.
+Shields.io displays GitHub’s public download count for the current DMG, including repeat downloads and excluding source archives and checksums. Star History charts public stars. GitHub may cache these images. Other Markdown viewers may request them directly. The URLs contain only the public repository name, asset name and display options. The app, build and tests do not contact either service.
 
 - **Installation.** The universal DMG is unsigned. The app inside is ad hoc signed without Developer ID or Apple notarization. macOS may block it. Verify the repository, release and file. Download the matching `.dmg.sha256` file alongside the DMG and run `shasum -a 256 -c` followed by the checksum filename in that directory. A checksum confirms file integrity. It cannot prove the publisher's identity.
 - **First launch.** If macOS cannot verify the developer and you have independently confirmed that you trust the app, check System Settings → Privacy & Security for **Open Anyway**. Managed Macs may restrict this option. Stop if the file is damaged, the checksum fails or macOS warns of malware. Keep system security protections enabled.

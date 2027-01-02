@@ -4,6 +4,7 @@ import importlib.util
 import io
 from html import unescape
 from pathlib import Path
+from urllib.parse import quote
 import posixpath
 import re
 import struct
@@ -101,8 +102,7 @@ class ReleaseTests(unittest.TestCase):
             self.invoke("pack")
 
     def test_repository_documents(self):
-        # Check links offline. Only the two Release assets and this repository's
-        # Star History chart (interactive, light and dark) can be external.
+        # Check exact release, badge and chart URLs offline in both languages.
         files = release.snapshot(self.root)
         version = release.plistlib.loads(files["BuildTools/Info.plist"])["CFBundleShortVersionString"]
         dmg, sidecar = image.targets(self.root, version)
@@ -114,7 +114,15 @@ class ReleaseTests(unittest.TestCase):
         history = f"https://www.star-history.com/?repos={repo.replace('/', '%2F')}&type=date&legend=top-left"
         chart = f"https://api.star-history.com/chart?repos={repo}&type=date"
         light, dark = chart + "&legend=top-left", chart + "&theme=dark&legend=top-left"
-        external = {installer, checksum, history, light, dark}
+        release_page = f"https://github.com/{repo}/releases/tag/v{version}"
+
+        def download_badge(name):
+            label = "DMG 累计下载" if name == "README.md" else "DMG downloads"
+            return (f"https://img.shields.io/github/downloads/{repo}/{dmg.name}"
+                    f"?displayAssetName=false&label={quote(label)}&labelColor=153E3A&color=00846B&style=flat")
+
+        external = {installer, checksum, history, light, dark, release_page,
+                    download_badge("README.md"), download_badge("README.en.md")}
         used = set()
         for name in sorted(release.DOC_FILES):
             text = files[name].decode()
@@ -124,7 +132,8 @@ class ReleaseTests(unittest.TestCase):
             readme = name in {"README.md", "README.en.md"}
             if readme:
                 self.assertCountEqual([ref for ref in refs if ref in external],
-                                      [installer, installer, checksum, history, light, dark], name)
+                                      [installer, installer, checksum, release_page,
+                                       download_badge(name), history, light, dark], name)
                 picture = re.findall(r'<a href="([^"]+)">\s*<picture>(.*?)</picture>\s*</a>', text, re.S)
                 self.assertEqual(len(picture), 1, name)
                 link, markup = picture[0]
@@ -155,13 +164,17 @@ class ReleaseTests(unittest.TestCase):
             button = f"Docs/download-{lang}.png"
             self.assertIn(f'<a href="{installer}"><img src="{button}"', page)
             self.assertIn(f'<a href="{checksum}">SHA-256</a>', page)
+            badge = download_badge(name)
+            header = unescape(page.split("</p>", 1)[0])
+            self.assertIn(f'<a href="{release_page}"><img src="{badge}" alt="', header)
+            self.assertLess(header.index(button), header.index(badge))
             self.assertIn(f"]({installer})", page)
             self.assertIn(f"v{version} ·", page)
             self.assertLess(page.index(button), page.index("## "))
             self.assertEqual(struct.unpack(">II", files[button][16:24]), (536, 112))
             self.assertLess(len(files[button]), 100_000)
             self.assertEqual([unescape(src) for src in re.findall(r'<img\s+[^>]*src="(https?://[^"]+)"', page)],
-                             [light], name)
+                             [badge, light], name)
             cover = f"Docs/showcase-{lang}.png"
             self.assertIn(cover, page)
             self.assertEqual(files[cover][:8], b"\x89PNG\r\n\x1a\n")
